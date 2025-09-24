@@ -1,0 +1,29 @@
+[package]
+name = "lightyear-websocket-client"
+version = "0.24.3"
+authors = [
+    "cbournhonesque <charlesbour@gmail.com",
+    "aecsocket <aecsocket@tutanota.com>",
+    "isaaguilar <isa8bit@gmail.com>",
+]
+description = "Extended Websocket IO support for lightyear"
+repository = "https://github.com/isaaguilar/lightyear-websocket-client"
+
+
+[features]
+default = ["self-signed", "client"]
+client = ["aeronet_websocket/client"]
+## Note that, without explicitly allowing your server's self-signed certificate, clients will not be able to
+## connect to a server with self-signed certificates.
+self-signed = ["aeronet_websocket/self-signed"]
+
+[dependencies]
+aeronet_websocket = "0.16"
+aeronet_io = "0.16"
+lightyear = { version = "0.24.2", default-features = false }
+lightyear_link = "0.24.2"
+lightyear_aeronet = "0.24.2"
+tracing = "0.1.40"
+thiserror = "2.0.3"
+bevy_app = { version = "0.16", default-features = false }
+bevy_ecs = { version = "0.16", default-features = false }
